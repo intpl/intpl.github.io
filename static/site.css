@@ -273,7 +273,8 @@ a {
 
 .site-nav a[aria-current="page"] {
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--color-accent) 50%, transparent);
 }
 
 .button {
@@ -322,7 +323,8 @@ a {
   font-size: var(--text-md);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: var(--color-rule-2);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--color-rule-2) 50%, transparent);
   transition:
     color var(--dur-short) var(--ease-out),
     text-decoration-color var(--dur-short) var(--ease-out);
@@ -330,7 +332,7 @@ a {
 
 .link-quiet:hover {
   color: var(--color-accent);
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: color-mix(in oklab, var(--color-accent) 50%, transparent);
 }
 
 /* Art: canvas fills a fixed frame, so the drawing can never resize its container */
@@ -513,11 +515,12 @@ a {
 .link {
   color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: var(--color-accent-2);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--color-accent-2) 50%, transparent);
 }
 
 .link:hover {
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: color-mix(in oklab, var(--color-accent) 50%, transparent);
 }
 
 /* Offer */
@@ -690,7 +693,8 @@ a {
   font-size: var(--text-lg);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--color-accent) 50%, transparent);
 }
 
 .contact-mail a:hover {
@@ -844,11 +848,12 @@ a {
 .prose a {
   color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: var(--color-accent-2);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--color-accent-2) 50%, transparent);
 }
 
 .prose a:hover {
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: color-mix(in oklab, var(--color-accent) 50%, transparent);
 }
 
 .prose blockquote {
