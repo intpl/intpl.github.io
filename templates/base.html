@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{{ config.title }}{% endblock title %}</title>
     <meta name="description" content="Bartosz Gładecki: senior software engineer building reliable, concurrent Elixir/Phoenix systems. Twelve years professionally, on Rails and the BEAM, with AI used where it earns its place.">
@@ -17,7 +18,10 @@
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="/" aria-label="Bartosz Gładecki, home">gladecki.pl</a>
-        <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="/technical/"{% if current_path is defined and current_path | truncate(length=11, end="") == "/technical/" %} aria-current="page"{% endif %}>Technical notes</a>
           <a href="/contact/"{% if current_path is defined and current_path == "/contact/" %} aria-current="page"{% endif %}>Contact</a>
         </nav>
@@ -42,6 +46,19 @@
         </div>
       </div>
     </footer>
+    <script>
+      (function () {
+        var toggle = document.querySelector(".nav-toggle");
+        var nav = document.getElementById("site-nav");
+        if (!toggle || !nav) return;
+        toggle.addEventListener("click", function () {
+          var open = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!open));
+          toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+          nav.classList.toggle("is-open", !open);
+        });
+      })();
+    </script>
     {% block scripts %}{% endblock scripts %}
   </body>
 </html>

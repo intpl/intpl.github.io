@@ -247,7 +247,18 @@ a {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-md) var(--space-lg);
+  gap: var(--space-xs) var(--space-md);
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle__bars {
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
 }
 
 .site-nav a,
@@ -257,6 +268,10 @@ a {
   font-size: var(--text-sm);
   font-weight: 500;
   transition: color var(--dur-short) var(--ease-out);
+}
+
+.site-nav a {
+  font-size: var(--text-xs);
 }
 
 .site-nav a:hover,
@@ -995,14 +1010,6 @@ a {
     padding-block: var(--space-sm);
   }
 
-  .site-nav {
-    order: 3;
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm) var(--space-lg);
-  }
-
   .brand {
     margin-right: auto;
   }
@@ -1076,6 +1083,37 @@ a {
     --gutter: 1.25rem;
     --nav-h: 56px;
     --gap-columns: 16px;
+  }
+
+  html.js .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  html.js .site-nav {
+    display: none;
+  }
+
+  html.js .site-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    order: 3;
+    width: 100%;
+    gap: var(--space-xs);
+    padding-block-end: var(--space-md);
+  }
+
+  html.js .site-nav.is-open a {
+    font-size: var(--text-md);
+    padding-block: var(--space-xs);
   }
 
   .hero .art--hero {
