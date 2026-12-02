@@ -802,7 +802,7 @@ a {
 }
 
 .prose {
-  max-width: 100%;
+  max-width: 72rem;
   margin-inline: auto;
   color: var(--color-ink-2);
   font-size: clamp(1.0625rem, 0.55vw + 0.95rem, 1.5rem);
@@ -886,14 +886,13 @@ a {
 }
 
 .prose img {
-  max-width: min(100%, 72rem);
+  max-width: 100%;
   height: auto;
   margin: var(--space-xl) auto;
 }
 
 .prose .video-embed {
   width: 100%;
-  max-width: 72rem;
   aspect-ratio: 16 / 9;
   margin: var(--space-xl) auto;
 }
