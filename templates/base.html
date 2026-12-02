@@ -18,12 +18,9 @@
       <div class="container site-header__inner">
         <a class="brand" href="/" aria-label="Bartosz Gładecki, home">gladecki.pl</a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="/skillset/"{% if current_path is defined and current_path == "/skillset/" %} aria-current="page"{% endif %}>Skillset</a>
           <a href="/technical/"{% if current_path is defined and current_path | truncate(length=11, end="") == "/technical/" %} aria-current="page"{% endif %}>Technical notes</a>
-          <a href="/personal/"{% if current_path is defined and current_path | truncate(length=10, end="") == "/personal/" %} aria-current="page"{% endif %}>Personal notes</a>
           <a href="/contact/"{% if current_path is defined and current_path == "/contact/" %} aria-current="page"{% endif %}>Contact</a>
         </nav>
-        <a class="button button--quiet header-cta" href="/work-with-me/"{% if current_path is defined and current_path == "/work-with-me/" %} aria-current="page"{% endif %}>Work with me</a>
       </div>
     </header>
     <main id="content">
@@ -34,11 +31,8 @@
         <p class="footer-mark">gladecki.pl</p>
         <div class="footer__grid">
           <nav class="footer-nav" aria-label="Footer">
-            <a href="/skillset/">Skillset</a>
             <a href="/technical/">Technical notes</a>
-            <a href="/personal/">Personal notes</a>
             <a href="/contact/">Contact</a>
-            <a href="/work-with-me/">Work with me</a>
           </nav>
           <div class="footer-contact">
             <a href="mailto:bgladecki@proton.me">bgladecki@proton.me</a>
@@ -46,7 +40,6 @@
             <a href="https://github.com/intpl" rel="me">github.com/intpl</a>
           </div>
         </div>
-        <p class="footer__note">Travelling, currently in Greece.</p>
       </div>
     </footer>
     {% block scripts %}{% endblock scripts %}
